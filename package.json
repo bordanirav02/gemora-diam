@@ -1,0 +1,21 @@
+{
+  "name": "gemora-diam",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "admin",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\" \"npm run dev --workspace=admin\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "dev:admin": "npm run dev --workspace=admin",
+    "build": "npm run build --workspace=client && npm run build --workspace=admin && npm run build --workspace=server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
